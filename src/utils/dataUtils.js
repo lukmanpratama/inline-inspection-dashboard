@@ -414,6 +414,7 @@ export const buildDefectAreaRows = (data = [], rawData = [], { includeDefect } =
   if (!data.length) return [];
   const probe = buildKeyProbe(data, rawData);
   const dateKey = findKey(probe, 'date');
+  const inspectorKey = findKey(probe, 'inspector', 'inspector_name', 'inspector name');
   const poKey = findKey(probe, 'po');
   const articleKey = findKey(probe, 'article');
   const modelKey = findKey(probe, 'model');
@@ -437,6 +438,7 @@ export const buildDefectAreaRows = (data = [], rawData = [], { includeDefect } =
       if (includeDefect && !includeDefect(name)) return;
       out.push({
         date: text(row, dateKey),
+        inspector: text(row, inspectorKey),
         po: text(row, poKey),
         article: text(row, articleKey),
         model: text(row, modelKey),

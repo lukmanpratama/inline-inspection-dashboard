@@ -35,14 +35,15 @@ const loadPhoto = async (url) => {
 };
 
 const COLUMNS = [
-  { key: 'no', label: 'No', width: 28 },
-  { key: 'date', label: 'Date', width: 70 },
-  { key: 'po', label: 'PO', width: 80 },
-  { key: 'article', label: 'Article', width: 70 },
-  { key: 'model', label: 'Model', width: 120 },
-  { key: 'defectName', label: 'Defect Name', width: 220 },
-  { key: 'qty', label: 'Qty Defect', width: 50 },
-  { key: 'photo', label: 'Photo Defect', width: 144 },
+  { key: 'no', label: 'No', width: 26 },
+  { key: 'date', label: 'Date', width: 62 },
+  { key: 'inspector', label: 'Inspector Name', width: 85 },
+  { key: 'po', label: 'PO', width: 72 },
+  { key: 'article', label: 'Article', width: 60 },
+  { key: 'model', label: 'Model', width: 105 },
+  { key: 'defectName', label: 'Defect Name', width: 190 },
+  { key: 'qty', label: 'Qty Defect', width: 46 },
+  { key: 'photo', label: 'Photo Defect', width: 136 },
 ];
 const ROW_H = 84;
 const HEAD_H = 20;

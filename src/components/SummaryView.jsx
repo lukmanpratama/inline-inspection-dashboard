@@ -59,7 +59,7 @@ const CustomTooltip = ({ active, payload, label }) => {
   return null;
 };
 
-// PSI LV.2 Supporting Report: Defect Area table (Date, PO, Article, Model, Defect Name, Photo Defect)
+// PSI LV.2 Supporting Report: Defect Area table (Date, Inspector Name, PO, Article, Model, Defect Name, Qty Defect, Photo Defect)
 const DefectAreaTable = ({ rows }) => {
   const totalQtyDefect = rows.reduce((sum, r) => sum + (Number(r.qty) || 0), 0);
 
@@ -75,7 +75,7 @@ const DefectAreaTable = ({ rows }) => {
           <table className="w-full text-[11px] text-white border-collapse">
             <thead>
               <tr className="bg-[#1A0F5A] text-white/80 uppercase text-[10px]">
-                {['No', 'Date', 'PO', 'Article', 'Model', 'Defect Name', 'Qty Defect', 'Photo Defect'].map((h) => (
+                {['No', 'Date', 'Inspector Name', 'PO', 'Article', 'Model', 'Defect Name', 'Qty Defect', 'Photo Defect'].map((h) => (
                   <th key={h} className="border border-white/15 px-2 py-2 font-bold">{h}</th>
                 ))}
               </tr>
@@ -85,6 +85,7 @@ const DefectAreaTable = ({ rows }) => {
                 <tr key={i} className="odd:bg-white/[0.03] text-center">
                   <td className="border border-white/10 px-2 py-1">{i + 1}</td>
                   <td className="border border-white/10 px-2 py-1 whitespace-nowrap">{formatDateStr(r.date) || r.date}</td>
+                  <td className="border border-white/10 px-2 py-1 whitespace-nowrap">{r.inspector || '-'}</td>
                   <td className="border border-white/10 px-2 py-1">{r.po || '-'}</td>
                   <td className="border border-white/10 px-2 py-1">{r.article || '-'}</td>
                   <td className="border border-white/10 px-2 py-1">{r.model || '-'}</td>
@@ -102,7 +103,7 @@ const DefectAreaTable = ({ rows }) => {
             </tbody>
             <tfoot>
               <tr className="bg-[#1A0F5A] font-bold text-white border-t-2 border-white/30">
-                <td colSpan={6} className="border border-white/15 px-3 py-2 text-right uppercase tracking-wider">
+                <td colSpan={7} className="border border-white/15 px-3 py-2 text-right uppercase tracking-wider">
                   Total QTY Defect
                 </td>
                 <td className="border border-white/15 px-2 py-2 text-center text-[#FF6A00]">
